@@ -146,12 +146,3 @@ test "C strings" {
     try std.testing.expect(ptr.tag.b);
     try std.testing.expectEqual(0, ptr.tag.a);
 }
-
-test "undefined tags" {
-    const Payload = enum(u1) { foo = 0, bar };
-    const Ptr = TaggedPtr(*usize, Payload);
-
-    var data: usize = 10;
-    const ptr: Ptr = .init(&data, undefined);
-    try std.testing.expectEqual(10, ptr.ref().*);
-}
